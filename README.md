@@ -1,3 +1,4 @@
+"Note: The UI is currently in Turkish. English language support is coming soon!"
 𝗜𝗻𝘀𝘁𝗮𝗹𝗹𝗮𝘁𝗶𝗼𝗻
 Download the repository as a ZIP file (Code → Download ZIP) and extract it to a folder.
 
