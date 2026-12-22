@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeni Sekme</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Cpath d='M51.5 32.7c0-1.4-.1-2.8-.4-4.1H32v7.8h10.9c-.5 2.5-1.9 4.7-4 6.1v5.1h6.5c3.8-3.5 6.1-8.7 6.1-14.9z' fill='%23ffffff'/%3E%3Cpath d='M32 52.5c5.5 0 10.1-1.8 13.5-4.9l-6.5-5.1c-1.8 1.2-4.2 1.9-7 1.9-5.4 0-9.9-3.6-11.5-8.5h-6.8v5.2c3.3 6.7 10.2 11.4 18.3 11.4z' fill='%23ffffff'/%3E%3Cpath d='M20.5 35.9c-.4-1.2-.6-2.5-.6-3.9s.2-2.7.6-3.9v-5.2h-6.8C12.3 25.6 11.5 28.7 11.5 32s.8 6.4 2.2 9.1l6.8-5.2z' fill='%23ffffff'/%3E%3Cpath d='M32 19.6c3 0 5.7 1 7.8 3.1l5.8-5.8C42.1 13.6 37.5 11.5 32 11.5c-8.1 0-15 4.7-18.3 11.4l6.8 5.2c1.6-4.9 6.1-8.5 11.5-8.5z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <video id="bg-video" autoplay loop muted playsinline></video>
+  <div class="bg-overlay"></div>
+
+  <header class="top-bar">
+    <a href="https://mail.google.com" target="_blank">Gmail</a>
+    <a href="https://images.google.com" target="_blank">Görseller</a>
+    <button class="icon-btn" id="toggle-apps-top" title="Uygulamalar"><i class="fa-solid fa-grip"></i></button>
+  </header>
+
+  <main class="dashboard">
+    <aside class="glass-panel apps-panel" id="apps-panel">
+      <div class="panel-header">
+        <span><i class="fa-solid fa-table-cells-large accent-text"></i> Uygulamalar</span>
+      </div>
+      <div class="apps-grid">
+        <a href="https://youtube.com" class="app-item"><i class="fa-brands fa-youtube" style="color:#ff2a2a;"></i><span>YouTube</span></a>
+        <a href="https://music.youtube.com" class="app-item"><i class="fa-solid fa-compact-disc" style="color:#ff0033;"></i><span>YT Music</span></a>
+        <a href="https://discord.com/app" class="app-item"><i class="fa-brands fa-discord" style="color:#5865F2;"></i><span>Discord</span></a>
+        <a href="https://twitch.tv" class="app-item"><i class="fa-brands fa-twitch" style="color:#9146FF;"></i><span>Twitch</span></a>
+        <a href="https://store.steampowered.com" class="app-item"><i class="fa-brands fa-steam" style="color:#e2e8f0;"></i><span>Steam</span></a>
+        <a href="https://playvalorant.com" class="app-item"><i class="fa-solid fa-v" style="color:#ff4655;"></i><span>Valorant</span></a>
+        <a href="https://web.whatsapp.com" class="app-item"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i><span>WhatsApp</span></a>
+        <a href="https://instagram.com" class="app-item"><i class="fa-brands fa-instagram" style="color:#E1306C;"></i><span>Instagram</span></a>
+        <a href="https://tiktok.com" class="app-item"><i class="fa-brands fa-tiktok" style="color:#ffffff;"></i><span>TikTok</span></a>
+        <a href="https://drive.google.com" class="app-item"><i class="fa-brands fa-google-drive" style="color:#34A853;"></i><span>Drive</span></a>
+        <a href="https://mail.google.com" class="app-item"><i class="fa-solid fa-envelope" style="color:#EA4335;"></i><span>Gmail</span></a>
+        <a href="https://netflix.com" class="app-item"><i class="fa-solid fa-n" style="color:#E50914;"></i><span>Netflix</span></a>
+      </div>
+      <div class="apps-extra hidden" id="apps-extra">
+        <a href="https://github.com" class="app-item"><i class="fa-brands fa-github" style="color:#fff;"></i><span>GitHub</span></a>
+        <a href="https://chatgpt.com" class="app-item"><i class="fa-solid fa-robot" style="color:#10a37f;"></i><span>ChatGPT</span></a>
+        <a href="https://kick.com" class="app-item"><i class="fa-solid fa-k" style="color:#53fc18;"></i><span>Kick</span></a>
+      </div>
+      <button type="button" class="more-btn" id="more-apps-btn"><i class="fa-solid fa-plus"></i> Daha fazla</button>
+    </aside>
+
+    <section class="center-area">
+      <h1 class="google-logo">Google</h1>
+      <form id="search-form" class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Google'da arayın veya bir URL yazın" autocomplete="off" autofocus />
+        <button type="button" class="search-action" id="voice-search-btn" title="Sesli arama"><i class="fa-solid fa-microphone"></i></button>
+        <button type="button" class="search-action" id="lens-search-btn" title="Google Lens ile arama"><i class="fa-solid fa-camera"></i></button>
+      </form>
+      <input type="file" id="lens-file-input" accept="image/*" hidden />
+      <div class="lens-popover glass-panel hidden" id="lens-popover">
+        <div class="lens-head">
+          <span>Google Lens</span>
+          <button type="button" class="icon-btn" id="close-lens"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <button type="button" class="capsule-btn" id="lens-upload-btn"><i class="fa-solid fa-upload"></i> Görsel Seç ve Lens Aç</button>
+        <form id="lens-url-form" class="lens-url-form">
+          <input type="url" id="lens-url-input" placeholder="Görsel bağlantısı yapıştır..." required />
+          <button type="submit" class="capsule-btn">Ara</button>
+        </form>
+        <div class="lens-status" id="lens-status"></div>
+      </div>
+    </section>
+
+    <aside class="glass-panel side-panel" id="side-panel">
+      <div class="panel-header">
+        <span><i class="fa-solid fa-bolt accent-text"></i> Hızlı Araçlar</span>
+      </div>
+
+      <div class="tool-links">
+        <button type="button" class="tool-row" data-url="chrome://downloads">
+          <i class="fa-solid fa-download accent-text"></i><span>İndirilenler</span>
+        </button>
+        <button type="button" class="tool-row" data-url="chrome://extensions">
+          <i class="fa-solid fa-puzzle-piece accent-text"></i><span>Eklentiler</span>
+        </button>
+        <button type="button" class="tool-row" data-url="chrome://bookmarks">
+          <i class="fa-solid fa-bookmark accent-text"></i><span>Yer İmleri</span>
+        </button>
+        <button type="button" class="tool-row" data-url="chrome://history">
+          <i class="fa-solid fa-clock-rotate-left accent-text"></i><span>Geçmiş</span>
+        </button>
+      </div>
+
+      <div class="quick-box">
+        <div class="quick-head">
+          <span>Hızlı Kopyala</span>
+          <button type="button" class="mini-btn" id="copy-quick-btn" title="Kopyala"><i class="fa-regular fa-copy"></i></button>
+        </div>
+        <textarea id="quick-note" rows="4" placeholder="IP, link veya kısa satır..."></textarea>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="glass-pill weather-pill">
+      <i class="fa-solid fa-cloud" style="font-size:22px; color:#e5e7eb;"></i>
+      <div>
+        <div class="w-temp">14°C</div>
+        <div class="w-desc">Çok Bulutlu</div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="d-date" id="current-date">--</div>
+        <div class="d-day" id="current-day">--</div>
+      </div>
+    </div>
+
+    <div class="glass-pill right-pill">
+      <span class="mini-clock" id="mini-clock">00:00</span>
+      <button id="settings-btn" class="icon-btn" title="Ayarlar"><i class="fa-solid fa-gear"></i></button>
+    </div>
+  </footer>
+
+  <div class="settings-modal glass-panel" id="settings-modal">
+    <div class="panel-header">
+      <span><i class="fa-solid fa-sliders accent-text"></i> Arayüz Ayarları</span>
+      <button class="icon-btn" id="close-settings"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="setting-group">
+      <label>Arka Plan (Resim / MP4 / WebM)</label>
+      <div class="bg-actions">
+        <button type="button" class="capsule-btn" id="add-bg-btn"><i class="fa-solid fa-plus"></i> Arka Plan Ekle</button>
+        <button type="button" class="capsule-btn" id="next-bg-btn" title="Sonraki"><i class="fa-solid fa-rotate"></i></button>
+      </div>
+      <input type="file" id="bg-file-input" accept="image/*,video/mp4,video/webm" multiple hidden />
+      <div class="saved-bg-list" id="saved-bg-list"></div>
+    </div>
+
+    <div class="setting-group">
+      <label>Renk Paleti</label>
+      <input type="range" id="hue-slider" class="hue-slider" min="0" max="360" value="355" />
+    </div>
+
+    <div class="setting-group">
+      <label>Blur Şiddeti (<span id="blur-val">16px</span>)</label>
+      <input type="range" id="blur-slider" min="0" max="36" step="1" value="16" />
+    </div>
+
+    <div class="setting-group">
+      <button type="button" class="capsule-btn" id="chrome-theme-btn">
+        <i class="fa-solid fa-palette"></i> Chrome Tema Rengini Aç
+      </button>
+    </div>
+
+    <div class="setting-group">
+      <label class="toggle-row">
+        <span>Uygulamalar Paneli</span>
+        <input type="checkbox" id="toggle-apps" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Hızlı Araçlar Paneli</span>
+        <input type="checkbox" id="toggle-side" checked />
+      </label>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
